@@ -1,0 +1,424 @@
+/* ═══════════════════════════════════════════
+   1. 사이드바
+═══════════════════════════════════════════ */
+[data-testid="stSidebar"] {
+    min-width: 16rem !important;
+    max-width: 16rem !important;
+    width: 16rem !important;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    overflow: hidden !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+}
+[data-testid="stSidebarResizeHandle"] {
+    display: none !important;
+    pointer-events: none !important;
+}
+[data-testid="stSidebar"] > div:first-child {
+    padding: 1.5rem 1rem;
+    margin-top: -6rem;
+    overflow: hidden !important;
+    height: 100vh !important;
+}
+[data-testid="stSidebar"] h2 {
+    font-size: 13px !important;
+    padding-bottom: 6px !important;
+    margin-bottom: 6px !important;
+}
+[data-testid="stSidebar"] hr { margin: 6px 0 !important; }
+[data-testid="stSidebar"] [data-testid="element-container"] {
+    margin-bottom: 2px !important;
+}
+
+/* 사이드바 버튼 */
+[data-testid="stSidebar"] .stButton > button {
+    padding: 6px 12px !important;
+    font-size: 13px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #475569 !important;
+    text-align: left !important;
+    border-radius: 6px !important;
+    width: 100% !important;
+}
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+/* ═══════════════════════════════════════════
+   2. 레이아웃 — 헤더 제거, 상단 패딩
+═══════════════════════════════════════════ */
+header[data-testid="stHeader"] {
+    height: 0 !important;
+    min-height: 0 !important;
+    display: none !important;
+}
+/* ↓ 이 줄 추가 */
+.stMainBlockContainer, [data-testid="stMain"] > div:first-child {
+    padding-top: 0 !important;
+}
+[data-testid="block-container"] {
+    padding-top: 4rem !important;
+}
+/* ═══════════════════════════════════════════
+   3. 카드 컨테이너 (흰색 블록)
+═══════════════════════════════════════════ */
+.card-block {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e8ecf0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* ═══════════════════════════════════════════
+   4. 상태 뱃지
+═══════════════════════════════════════════ */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.badge-pending  { background: #FEE2E2; color: #DC2626; } /* 연한 빨강 */
+.badge-resolved { background: #DCFCE7; color: #16A34A; } /* 연한 초록 */
+.badge-ignored  { background: #F1F5F9; color: #64748B; } /* 연한 회색 */
+
+/* ═══════════════════════════════════════════
+   5. 로그 테이블 헤더
+═══════════════════════════════════════════ */
+.log-table-header {
+    display: grid;
+    grid-template-columns: 103px 162px 80px 1fr;
+    gap: 0;
+    padding: 8px 1.5rem 8px 1.3rem;
+    background: #f8fafc;
+    border-radius: 8px 8px 0 0;
+    border: 1px solid #e8ecf0;
+    border-bottom: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.log-table-header span {
+    display: flex;
+    align-items: center;
+}
+
+
+/* ═══════════════════════════════════════════
+   6. Fallback 로그 컨테이너 (key="log_section" 으로 정확히 타겟)
+═══════════════════════════════════════════ */
+
+/* 컨테이너 자체: 흰 배경 + 하단 rounded */
+.st-key-log_section,
+.st-key-fallback_log_section,
+.st-key-overview_log_section {
+    background: #ffffff !important;
+    border-radius: 0 0 12px 12px !important;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08) !important;
+    padding: 0 !important;
+}
+.st-key-log_section [data-testid="element-container"],
+.st-key-fallback_log_section [data-testid="element-container"],
+.st-key-overview_log_section [data-testid="element-container"] {
+    margin-bottom: 0 !important;
+}
+.st-key-log_section [data-testid="stExpander"] details,
+.st-key-fallback_log_section [data-testid="stExpander"] details,
+.st-key-overview_log_section [data-testid="stExpander"] details {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+.st-key-log_section [data-testid="stExpander"]:last-of-type details,
+.st-key-fallback_log_section [data-testid="stExpander"]:last-of-type details,
+.st-key-overview_log_section [data-testid="stExpander"]:last-of-type details {
+    border-bottom: none !important;
+}
+.st-key-log_section [data-testid="stExpander"] details summary p,
+.st-key-fallback_log_section [data-testid="stExpander"] details summary p,
+.st-key-overview_log_section [data-testid="stExpander"] details summary p {
+    font-size: 0.9rem !important;
+    font-weight: 400 !important;
+    color: #1e293b;
+    white-space: pre !important;
+}
+.st-key-log_section [data-testid="stExpander"] details summary:hover,
+.st-key-fallback_log_section [data-testid="stExpander"] details summary:hover,
+.st-key-overview_log_section [data-testid="stExpander"] details summary:hover {
+    background: #f8fafc !important;
+}
+
+/* ═══════════════════════════════════════════
+   7. RAG 폼 — 등록 버튼 (연한 파란색)
+═══════════════════════════════════════════ */
+.st-key-rag_form_container { 
+    margin-top: -40px !important; 
+}
+
+.st-key-rag_form_container div[data-testid="stHorizontalBlock"] > div:nth-child(2) [data-testid="stFormSubmitButton"] > button {
+    background-color: #E0F2FE !important; 
+    color: #0284C7 !important;            
+    border: 1px solid #BAE6FD !important; 
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+/* 마우스 호버 효과 */
+.st-key-rag_form_container div[data-testid="stHorizontalBlock"] > div:nth-child(2) [data-testid="stFormSubmitButton"] > button:hover {
+    background-color: #BAE6FD !important;
+}
+/* 해결 상태 숨김 span (기능용) */
+.status-resolved { display: none; }
+
+/* st.container(border=True)가 만드는 element */
+[data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] {
+    background: white;
+    border-radius: 0 0 12px 12px;
+}
+/* ============================================== */
+
+
+
+
+/* ==============================================
+   ?. Activity Trend 블록 (Key: chart_block)
+============================================== */
+.st-key-chart_block {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    border: 1px solid #e8ecf0 !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+    padding: 1.25rem 1.5rem !important;
+    margin-bottom: 1rem !important;
+    overflow: hidden !important;
+}
+/* ============================================== */
+
+
+
+
+/* ==============================================
+   
+============================================== */
+
+
+/* log_section으로 끝나는 모든 컨테이너에 공통 적용 */
+[class$="log_section"] {
+    background: #ffffff !important;
+    border-radius: 0 0 12px 12px !important;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08) !important;
+    padding: 0 !important;
+}
+[class$="log_section"] [data-testid="element-container"] {
+    margin-bottom: 0 !important;
+}
+[class$="log_section"] [data-testid="stExpander"] details {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+[class$="log_section"] [data-testid="stExpander"]:last-of-type details {
+    border-bottom: none !important;
+}
+[class$="log_section"] [data-testid="stExpander"] details summary p {
+    font-size: 0.9rem !important;
+    font-weight: 400 !important;
+    color: #1e293b;
+    white-space: pre !important;
+}
+[class$="log_section"] [data-testid="stExpander"] details summary:hover {
+    background: #f8fafc !important;
+}
+/* ============================================== */
+
+
+
+
+/* ==============================================
+   ?. 페이지네이션 공통 적용 (key: overview_page_pagination_container, fallback_page_pagination_container)
+============================================== */
+.st-key-overview_page_pagination_container .stButton > button,
+.st-key-fallback_page_pagination_container .stButton > button {
+    white-space: nowrap !important;
+    border: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.st-key-overview_page_pagination_container .stButton > button p,
+.st-key-fallback_page_pagination_container .stButton > button p {
+    color: #475569 !important;
+    font-weight: 600 !important;
+}
+
+.st-key-overview_page_pagination_container .stButton > button[data-testid="baseButton-primary"],
+.st-key-overview_page_pagination_container .stButton > button[data-testid="stBaseButton-primary"],
+.st-key-fallback_page_pagination_container .stButton > button[data-testid="baseButton-primary"],
+.st-key-fallback_page_pagination_container .stButton > button[data-testid="stBaseButton-primary"] {
+    border: 1px solid #0F172A !important;
+    background-color: #0F172A !important;
+    border-radius: 6px !important;
+}
+
+.st-key-overview_page_pagination_container .stButton > button[data-testid="baseButton-primary"] p,
+.st-key-overview_page_pagination_container .stButton > button[data-testid="stBaseButton-primary"] p,
+.st-key-fallback_page_pagination_container .stButton > button[data-testid="baseButton-primary"] p,
+.st-key-fallback_page_pagination_container .stButton > button[data-testid="stBaseButton-primary"] p {
+    color: #ffffff !important;
+}
+
+.st-key-overview_page_pagination_container .stButton > button:hover,
+.st-key-fallback_page_pagination_container .stButton > button:hover {
+    background-color: #F1F5F9 !important;
+    border-radius: 6px !important;
+}
+
+/* ============================================== */
+
+
+
+
+
+/* ═══════════════════════════════════════════
+   통계 메트릭 카드 전용 스타일
+═══════════════════════════════════════════ */
+/* 메트릭들을 감싸는 내부 컨테이너 */
+.metric-container {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* 개별 메트릭 덩어리 */
+.metric-item {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* 라벨 (총 누적 질문, 오늘 질문 등) */
+.metric-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+/* 숫자 값 */
+.metric-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* 단위 (건, % 등) */
+.metric-unit {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* 메트릭 사이의 세로 구분선 */
+.metric-divider {
+    width: 1px;
+    background: #e2e8f0;
+    height: 40px;
+}
+/* ============================================== */
+
+
+
+
+/* ==============================================
+   ?. 사이드바 전용 스타일 (key: sidebar)
+============================================== */
+.sidebar-header {
+    height: 46px; 
+    display: flex; 
+    align-items: center; 
+    border-bottom: 1px solid #e2e8f0;
+    margin: 0 -3rem 0.75rem -3rem; 
+    padding: 0 4rem;
+}
+.sidebar-header-title {
+    font-size: 18px; font-weight: 700; color: #0f172a;
+}
+
+.sidebar-menu-title {
+    margin: 0.75rem 0 0.25rem; font-size: 11px; 
+    font-weight: 600; color: #94a3b8; letter-spacing: 0.05em;
+}
+
+div[class*="st-key-nav_"] button[kind="primary"] {
+    background-color: transparent !important;
+    color: #0f172a !important;
+    border: 1px solid #0f172a !important;
+}
+
+/* 4. 하단 DB 상태창 */
+.sidebar-status-box {
+    font-size: 12px; color: #64748b; background: #f8fafc; 
+    padding: 12px 16px; 
+    border: 1px solid #e2e8f0;
+    position: fixed; bottom: 0; left: 0; width: 16rem; 
+    box-sizing: border-box; z-index: 999;
+}
+.status-row {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+}
+.status-row:last-child {
+    margin-bottom: 0px; /* 마지막 줄은 여백 제거 */
+}
+.status-indicator {
+    font-weight: 600; white-space: nowrap;
+}
+/* ============================================== */
+
+
+/* ═══════════════════════════════════════════
+   8. 상세 보기 내부 UI (Latency & Docs)
+═══════════════════════════════════════════ */
+/* 단계별 시간 (Latency) */
+.latency-metrics-box {
+    font-size: 0.95em; color: #475569; width: 100%; margin-bottom: 10px;
+}
+.latency-row {
+    display: flex; justify-content: space-between; margin-bottom: 6px;
+}
+.latency-divider {
+    border: none; border-top: 1px dashed #cbd5e1; margin: 0 0 10px 0;
+}
+.latency-total {
+    display: flex; justify-content: space-between; font-weight: bold; color: #0f172a; font-size: 1.05em;
+}
+
+/* 참고 문서 (Referenced Docs) */
+.ref-doc-details {
+    margin-bottom: 8px; cursor: pointer;
+}
+.ref-doc-summary {
+    display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f1f5f9; outline: none;
+}
+.ref-doc-title {
+    font-size: 0.95em; color: #334155; font-weight: 500; display:flex; align-items:center;
+}
+.ref-doc-icon {
+    margin-right: 6px; font-size: 12px;
+}
+.ref-doc-content {
+    padding: 12px; margin-top: 4px; background-color: #f8fafc; border-radius: 6px; font-size: 0.85em; color: #475569; line-height: 1.6;
+}
